@@ -1,0 +1,16 @@
+{
+  "name": "sangsepage-prompt-generator",
+  "version": "1.0.0",
+  "description": "상세페이지 프롬프트 생성기 - 세스 고딘 마케팅 프레임워크",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

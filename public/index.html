@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>상세페이지 프롬프트 생성기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">✍️</span>
+        <h1>상세페이지 프롬프트 생성기</h1>
+      </div>
+      <p class="header-desc">세스 고딘 마케팅 철학 기반 · ChatGPT에 넣으면 바로 상세페이지 카피가 완성됩니다</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Step Indicator -->
+    <div class="step-indicator">
+      <div class="step active" data-step="1">
+        <span class="step-number">1</span>
+        <span class="step-label">정보 입력</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" data-step="2">
+        <span class="step-number">2</span>
+        <span class="step-label">프롬프트 생성</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" data-step="3">
+        <span class="step-number">3</span>
+        <span class="step-label">복사 & 사용</span>
+      </div>
+    </div>
+
+    <!-- Input Form -->
+    <form id="promptForm" autocomplete="off">
+
+      <!-- Card 1: 상품 기본 정보 -->
+      <section class="card">
+        <div class="card-header">
+          <span class="card-icon">📦</span>
+          <h2>상품 기본 정보</h2>
+        </div>
+        <div class="field-group">
+          <div class="field">
+            <label for="productName">상품명 / 카테고리 <span class="required">*</span></label>
+            <input type="text" id="productName" placeholder="예: 차량용 공기청정기 / 캠핑 의자 / 무선 청소기" required>
+          </div>
+          <div class="field">
+            <label for="brandName">브랜드명 <span class="optional">(선택)</span></label>
+            <input type="text" id="brandName" placeholder="예: 클린에어, 캠프라이트">
+          </div>
+          <div class="field">
+            <label for="channel">판매 채널 <span class="required">*</span></label>
+            <select id="channel" required>
+              <option value="" disabled selected>채널 선택</option>
+              <option value="스마트스토어">스마트스토어</option>
+              <option value="쿠팡">쿠팡</option>
+              <option value="자사몰">자사몰</option>
+              <option value="인스타 랜딩">인스타 랜딩</option>
+              <option value="카카오 쇼핑">카카오 쇼핑</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 2: 타깃 & 세계관 -->
+      <section class="card">
+        <div class="card-header">
+          <span class="card-icon">🎯</span>
+          <h2>타깃 & 세계관 (Tribe)</h2>
+        </div>
+        <div class="field-group">
+          <div class="field">
+            <label for="tribe">핵심 타깃 (Tribe) <span class="required">*</span></label>
+            <textarea id="tribe" rows="2" placeholder="단순 인구통계 X → 가치관·고민·상황 중심&#10;예: 출퇴근 왕복 2시간, 차 안 공기가 찝찝한 30대 직장인"></textarea>
+          </div>
+          <div class="field">
+            <label for="worldview">타깃의 세계관 (Worldview) 한 문장 <span class="required">*</span></label>
+            <input type="text" id="worldview" placeholder="예: &quot;나는 내 컨디션을 내가 지키고 싶다&quot;">
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 3: 고객 고민 & 키워드 -->
+      <section class="card">
+        <div class="card-header">
+          <span class="card-icon">😤</span>
+          <h2>고객 고민 & 키워드</h2>
+        </div>
+        <div class="field-group">
+          <div class="field">
+            <label for="painPoints">고객의 주요 불만 (Pain point) <span class="required">*</span></label>
+            <textarea id="painPoints" rows="3" placeholder="구체적인 짜증나는 장면 1~3개&#10;예:&#10;1. 새 차인데 환기하면 미세먼지가 더 들어옴&#10;2. 시중 제품은 소음이 커서 음악이 안 들림&#10;3. 필터 교체가 번거롭고 비쌈"></textarea>
+          </div>
+          <div class="field">
+            <label for="keywords">핵심 키워드 (SEO) 3~5개 <span class="required">*</span></label>
+            <input type="text" id="keywords" placeholder="메인 1 + 서브 2~4 / 쉼표로 구분&#10;예: 차량용 공기청정기, 자동차 공기청정기, 차량 미세먼지, 카에어">
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 4: 보랏빛 소 (차별점 & 스펙) -->
+      <section class="card">
+        <div class="card-header">
+          <span class="card-icon">🐄</span>
+          <h2>보랏빛 소 (차별점 & 스펙)</h2>
+        </div>
+        <div class="field-group">
+          <div class="field">
+            <label for="purpleCow">주요 스펙 / 특징 <span class="required">*</span></label>
+            <textarea id="purpleCow" rows="4" placeholder="남들과 다른 무기 2~5개 + 가능하면 수치/근거&#10;예:&#10;1. H13 헤파 필터 → 0.3μm 미세입자 99.97% 제거&#10;2. 20dB 무소음 설계 (도서관 수준)&#10;3. USB-C 전원 → 시거잭 없이도 사용&#10;4. 필터 2년 수명 (연 1만원 이하 유지비)"></textarea>
+          </div>
+          <div class="field">
+            <label for="proof">증명 자료 <span class="optional">(선택 — 있으면 매우 강력)</span></label>
+            <textarea id="proof" rows="3" placeholder="테스트 수치 / 인증 / 리뷰 문장 / 전후 비교 / 데이터&#10;예: KC인증 완료, 글로벌 CADR 테스트 3.5m³/min, 실사용 리뷰 4.8점"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 5: 효익 & 오퍼 -->
+      <section class="card">
+        <div class="card-header">
+          <span class="card-icon">✨</span>
+          <h2>효익 & 오퍼</h2>
+        </div>
+        <div class="field-group">
+          <div class="field">
+            <label for="benefit">최종 효익 (우리가 약속하는 변화) <span class="required">*</span></label>
+            <input type="text" id="benefit" placeholder="고객 인생이 어떻게 달라지는지 1문장&#10;예: 출퇴근길, 창문 닫고도 숲속 같은 공기를 마시게 됩니다">
+          </div>
+          <div class="field">
+            <label for="offer">오퍼 / 리스크 리버설 <span class="optional">(선택)</span></label>
+            <textarea id="offer" rows="2" placeholder="배송/교환/AS/보증/사은품/기간 한정&#10;예: 30일 무조건 환불 보장, 무료배송, 여분 필터 1개 증정"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 6: 톤 & 스타일 -->
+      <section class="card">
+        <div class="card-header">
+          <span class="card-icon">🎨</span>
+          <h2>톤 & 스타일</h2>
+        </div>
+        <div class="field-group">
+          <div class="field">
+            <label for="tone">톤 & 금지어 <span class="required">*</span></label>
+            <input type="text" id="tone" placeholder="예: 친근하지만 똑똑하게 / 허세 금지 / 반말X">
+          </div>
+        </div>
+      </section>
+
+      <!-- Action Buttons -->
+      <div class="action-bar">
+        <button type="button" id="resetBtn" class="btn btn-secondary">
+          <span>🔄</span> 초기화
+        </button>
+        <button type="submit" id="generateBtn" class="btn btn-primary">
+          <span>⚡</span> 프롬프트 생성하기
+        </button>
+      </div>
+    </form>
+
+    <!-- Output Section -->
+    <section id="outputSection" class="output-section hidden">
+      <div class="output-header">
+        <h2>📋 생성된 프롬프트</h2>
+        <div class="output-actions">
+          <button type="button" id="copyBtn" class="btn btn-copy">
+            <span class="copy-icon">📋</span>
+            <span class="copy-text">복사하기</span>
+          </button>
+        </div>
+      </div>
+      <div class="output-guide">
+        <p>👇 아래 프롬프트를 복사해서 <strong>ChatGPT</strong>에 붙여넣기 하세요</p>
+      </div>
+      <div id="promptOutput" class="prompt-output"></div>
+      <div class="output-footer">
+        <button type="button" id="copyBtnBottom" class="btn btn-primary btn-large">
+          <span>📋</span> 프롬프트 복사해서 ChatGPT에 넣기
+        </button>
+        <button type="button" id="backToForm" class="btn btn-secondary">
+          <span>✏️</span> 수정하기
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden">
+    <span class="toast-icon">✅</span>
+    <span class="toast-message">클립보드에 복사되었습니다!</span>
+  </div>
+
+  <footer class="app-footer">
+    <p>Seth Godin Marketing Framework · Purple Cow · Tribes · Permission Marketing</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
